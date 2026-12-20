@@ -1,0 +1,17 @@
+name: Keep Supabase Alive
+
+on:
+  schedule:
+    - cron: '0 9 */3 * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase Database
+        run: |
+          curl -f -s "https://ugkipgxbonggngmqjtny.supabase.co/rest/v1/restaurants?select=slug&limit=1" \
+            -H "apikey: sb_publishable_WfU8PGIuoBQxCKPRa_wBKQ_W5soEFo1" \
+            -H "Authorization: Bearer sb_publishable_WfU8PGIuoBQxCKPRa_wBKQ_W5soEFo1"
+          echo "Supabase QR Menu is awake!"
